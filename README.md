@@ -1,4 +1,4 @@
-[![GameSpice Emote - GameSpice addon](docs/banner.png)](https://moddingcommunity.com/a/147-gs-emote)
+[![GameSpice Emote - GameSpice addon](https://raw.githubusercontent.com/gamespice-platform/emote/main/docs/banner.png)](https://moddingcommunity.com/a/147-gs-emote)
 
 Godot 4.7+ addon for emotes, gestures, sprays, pings and map markers: a catalogue, a radial wheel model, server-validated equip and cooldowns. Part of the GameSpice addon family.
 
