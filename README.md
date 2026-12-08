@@ -4,12 +4,28 @@ Godot 4.7+ addon for emotes, gestures, sprays, pings and map markers: a catalogu
 
 This GameSpice addon is MIT licensed, built with Claude Code, and has a headless self-test (`res://examples/emote_selftest.tscn`). The games in [Zee's Games](https://zeesgames.com) are built on the GameSpice addons and run on live servers. The assets keep improving through Nightly.
 
-## Install
+## Install / Getting started
 
 1. Copy `addons/gs_emote/` and `addons/gs_core/` into your project.
 2. Enable the addon in *Project > Project Settings > Plugins*.
 
+```bash
+git clone https://github.com/gamespice-platform/emote
+cp -r emote/addons/gs_emote your-project/addons/   # then enable the plugin
+```
+
 It needs only GameSpice Core ([gs_core](https://github.com/gamespice-platform/core)).
+
+## What it does
+
+| Class | What it does |
+| --- | --- |
+| `GSEmoteCatalogue` | What can be played: emotes, gestures, sprays, pings and map markers, each with an id, a kind and a label. |
+| `GSEmoteConfig` | Every tunable of GameSpice Emote. |
+| `GSEmoteGate` | The server's side: nothing a client asks for is trusted. |
+| `GSEmotePlayback` | Which emote each player is playing now, with no clock of its own: times are passed in. |
+| `GSEmoteWheel` | The model of a radial wheel: which slot a stick or mouse offset points at, and what is equipped in each slot. |
+| `GSEmoteWheelView` | Draws a [GSEmoteWheel] with _draw: a ring of slots, the highlighted one filled, each labelled with its equipped id. |
 
 ## Quick start
 
@@ -72,6 +88,10 @@ The self-test is offline and exits non-zero on any failure.
 Zee's Games is a collection of games I made on GameSpice, for demonstration and for fun. They show what the platform can do, and they run on live servers you can join. Anybody can create games on GameSpice, and each addon is its own repository and can be used separately from the games and from the rest of GameSpice.
 
 No shipped game vendors it yet. The example scene shows it. The whole collection is at [zeesgames.com](https://zeesgames.com).
+
+## Documentation
+
+- [`docs/playback.md`](docs/playback.md): Playback and the wheel.
 
 ## Status
 
