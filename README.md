@@ -4,6 +4,12 @@ Godot 4.7+ addon for emotes, gestures, sprays, pings and map markers: a catalogu
 
 This GameSpice addon is MIT licensed, built with Claude Code, and has a headless self-test (`res://examples/emote_selftest.tscn`). The games in [Zee's Games](https://zeesgames.com) are built on the GameSpice addons and run on live servers. The assets keep improving through Nightly.
 
+## What it looks like
+
+![The emote wheel](https://raw.githubusercontent.com/gamespice-platform/emote/main/docs/emote.jpg)
+
+The emote wheel, in a demo scene with placeholder data.
+
 ## Install / Getting started
 
 1. Copy `addons/gs_emote/` and `addons/gs_core/` into your project.
