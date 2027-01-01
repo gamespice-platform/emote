@@ -27,6 +27,3 @@ addons/gs_emote/core/gs_emote_wheel.gd::equip::hot_gdscript	8
 addons/gs_emote/core/gs_emote_wheel.gd::equipped::hot_gdscript	1
 addons/gs_emote/core/gs_emote_wheel.gd::slot_at::hot_gdscript	7
 addons/gs_emote/core/gs_emote_wheel.gd::slot_direction::hot_gdscript	2
-addons/gs_emote/runtime/gs_emote_wheel_view.gd::_draw::hot_gdscript	13
-addons/gs_emote/runtime/gs_emote_wheel_view.gd::choose::hot_gdscript	5
-addons/gs_emote/runtime/gs_emote_wheel_view.gd::point::hot_gdscript	5
