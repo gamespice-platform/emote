@@ -4,7 +4,7 @@ extends Node
 ## Counts sections run to their last line as well as checks, because a script error aborts a section and not the run.
 
 const EXPECTED_SECTIONS := 7
-const EXPECTED_CHECKS := 74
+const EXPECTED_CHECKS := 77
 
 var _passed := 0
 var _failed := 0
@@ -149,6 +149,9 @@ func _gate_ping_markers() -> void:
 	for i in 20:
 		g.place_marker(4, &"danger", Vector3.ZERO, float(i))
 	_check(g.markers_of(4, 1.0e6).size() == 20, "markers_per_player 0 and ttl 0 mean no limit and no expiry")
+	_check(g.place_marker(4, &"danger", Vector3.ZERO, 19.1).error.code == GSError.CODE_RATE_LIMITED, "a second marker inside the cooldown is refused")
+	_check(g.place_marker(5, &"danger", Vector3(NAN, 0.0, 0.0), 0.0).error.code == GSError.CODE_INVALID and g.markers_of(5, 0.0).is_empty(), "a marker at a non-finite position is refused")
+	_check(g.set_equipped(6, ["wave", "wave", "wave"]).value == 1, "a repeated id is equipped once")
 	_check(g.place_marker(1, &"look", Vector3.ZERO, 0.0).error.code == GSError.CODE_INVALID, "a ping is not a marker")
 	g.clear_markers(4)
 	_check(g.markers_of(4, 0.0).is_empty(), "clear_markers empties a player")

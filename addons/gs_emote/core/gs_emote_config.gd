@@ -31,6 +31,8 @@ const ADDON := "gs-emote"
 @export_range(0, 64, 1) var ping_burst: int = 4
 ## Seconds the ping burst is counted over.
 @export_range(0.5, 120.0, 0.5) var ping_window: float = 6.0
+## Seconds between two markers by one player; 0 is no cooldown.
+@export_range(0.0, 10.0, 0.1) var marker_cooldown: float = 0.4
 ## Map markers one player may keep at once; 0 is unlimited.
 @export_range(0, 64, 1) var markers_per_player: int = 4
 ## Seconds a marker lives; 0 never expires.
@@ -48,7 +50,7 @@ func cli_prefix() -> String:
 func validate() -> GSResult:
 	if wheel_slots < 1:
 		return GSResult.fail(GSError.CODE_INVALID, "emote wheel_slots %d is under 1" % wheel_slots)
-	for pair: Array in [["emote_cooldown", emote_cooldown], ["ping_cooldown", ping_cooldown], ["ping_window", ping_window], ["marker_ttl", marker_ttl], ["wheel_deadzone", wheel_deadzone]]:
+	for pair: Array in [["emote_cooldown", emote_cooldown], ["ping_cooldown", ping_cooldown], ["ping_window", ping_window], ["marker_cooldown", marker_cooldown], ["marker_ttl", marker_ttl], ["wheel_deadzone", wheel_deadzone]]:
 		if float(pair[1]) < 0.0:
 			return GSResult.fail(GSError.CODE_INVALID, "emote %s %s is negative" % [pair[0], pair[1]])
 	if ping_burst < 0 or markers_per_player < 0:

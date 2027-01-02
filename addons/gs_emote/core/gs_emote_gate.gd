@@ -11,6 +11,7 @@ var _last_emote: Dictionary = {}
 var _last_ping: Dictionary = {}
 var _pings: Dictionary = {}
 var _markers: Dictionary = {}
+var _last_marker: Dictionary[Variant, float] = {}
 
 
 func _init(p_config: GSEmoteConfig, p_catalogue: GSEmoteCatalogue) -> void:
@@ -23,7 +24,7 @@ func set_equipped(player: Variant, ids: Array) -> GSResult:
 	var clean: Array[StringName] = []
 	for raw: Variant in ids:
 		var id := StringName(str(raw))
-		if id == &"":
+		if id == &"" or clean.has(id):
 			continue
 		if not catalogue.is_equippable(id):
 			return GSResult.fail(GSError.CODE_INVALID, "'%s' cannot be equipped" % id)
@@ -67,18 +68,24 @@ func ping(player: Variant, id: StringName, now: float) -> GSResult:
 	return GSResult.success(id)
 
 
+# hot-script: rules one call per player request, behind a cooldown
 ## A player puts a marker on the map. Fails loudly at `markers_per_player` (0 is unlimited); expired markers do not count.
 func place_marker(player: Variant, id: StringName, at: Vector3, now: float) -> GSResult:
 	if not config.enabled:
 		return GSResult.fail(GSError.CODE_FORBIDDEN, "emotes are switched off")
 	if catalogue.kind_of(id) != GSEmoteCatalogue.KIND_MARKER:
 		return GSResult.fail(GSError.CODE_INVALID, "'%s' is not a map marker" % id)
+	if not at.is_finite():
+		return GSResult.fail(GSError.CODE_INVALID, "a marker needs a finite position")
+	if _last_marker.has(player) and float(_last_marker[player]) + config.marker_cooldown > now:
+		return GSResult.fail(GSError.CODE_RATE_LIMITED, "marker cooldown")
 	var live := markers_of(player, now)
 	if config.markers_per_player > 0 and live.size() >= config.markers_per_player:
 		return GSResult.fail(GSError.CODE_QUOTA, "this player already has %d markers" % live.size())
 	var expires := now + config.marker_ttl if config.marker_ttl > 0.0 else INF
 	live.append({"id": id, "at": at, "expires": expires})
 	_markers[player] = live
+	_last_marker[player] = now
 	return GSResult.success(live.size())
 
 
@@ -95,5 +102,5 @@ func clear_markers(player: Variant) -> void:
 
 ## Drop everything held for a player who left.
 func forget(player: Variant) -> void:
-	for d: Dictionary in [_equipped, _last_emote, _last_ping, _pings, _markers]:
+	for d: Dictionary in [_equipped, _last_emote, _last_ping, _pings, _markers, _last_marker]:
 		d.erase(player)
